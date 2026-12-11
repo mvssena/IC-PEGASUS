@@ -127,3 +127,27 @@
 | `--teste controlador` | `AproximarAlvo` (`kp=0,5`, `v_max=0,5`, `zona_morta=0,05`) — Subcaso A (`estavel=False` → convergência) e Subcaso B (perda de alvo) | **PASSOU** | Subcaso A: **`SUCESSO`** (`erro=0,093 m < 0,20 m` por 5 quadros, `5,107 s`); Subcaso B: **`FALHA`** controlada após 11 ciclos perdidos (`2,566 s`) | `navegacao/logs/entrega4_controlador.log` |
 | `--teste servo` | `MAV_CMD_DO_SET_SERVO` canal 9 (`1100 → 1900 → 1100`) com `SERVO9_FUNCTION=0` | **CONFIRMADO** | Neutro `1100`: `276,9 ms`; Liberação `1900`: **`502,7 ms`**; Retorno `1100`: `270,2 ms` (confirmado em `SERVO_OUTPUT_RAW`) | `navegacao/logs/entrega4_servo.log` |
 | `--teste pousar` | Retorno ao solo e desarme após os ensaios | **SUCESSO** | `GUIDED -> LAND`, desarmado a `altitude=0,24 m` (`37,847 s`) | `navegacao/logs/entrega4_pousar.log` |
+
+---
+
+## Entrega 5 — Missão Completa em SITL e Cenários de Falha (11/12/2026)
+
+- **Objetivo:** Compor a missão completa `Decolar(3 m) → BuscarSerpentina → AproximarAlvo(0.2 m) → LiberarCarga → Pousar` em `navegacao/missoes/missao_busca.py` usando `navegacao/percepcao_mock/mock.py` (com a mesma interface do replay do colega) e validar o comportamento da FSM no cenário nominal e nos **4 cenários obrigatórios de falha**.
+- **Arquivos criados:**
+  - `navegacao/percepcao_mock/mock.py`, `navegacao/percepcao_mock/__init__.py`
+  - `navegacao/missoes/missao_busca.py`, `navegacao/missoes/__init__.py`
+  - `navegacao/testes/test_entrega5_unitario.py` (30/30 testes unitários OK cobrindo Entregas 1–5)
+
+### Tabela de comportamento da missão nos 5 cenários (SITL + Gazebo, 11/12/2026)
+
+| Cenário | Sequência de transições executadas | Percepção mock | Carga liberada? | Estado final | Log salvo |
+| --- | --- | --- | --- | --- | --- |
+| **Nominal (`normal`)** | `decolar (16,55s)` → `buscar_serpentina (3,09s)` → `aproximar_alvo (3,32s)` → `liberar_carga (1,06s)` → `pousar (36,92s)` | `emitidas=34`, `perdidas=0` | **SIM** | `pousar (SUCESSO)` | `navegacao/logs/entrega5_missao_normal.log` |
+| **Falha 1 — Alvo nunca aparece (`alvo_nunca_aparece`)** | `decolar (16,95s)` → `buscar_serpentina --[TIMEOUT]--> (10,09s)` → `pousar (37,20s)` | `emitidas=0`, `perdidas=0` | **NÃO** | `pousar (SUCESSO)` | `navegacao/logs/entrega5_missao_alvo_nunca_aparece.log` |
+| **Falha 2 — Alvo some na aproximação (`alvo_some_aproximacao`)** | `decolar (16,73s)` → `buscar_serpentina (3,09s)` → `aproximar_alvo --[FALHA]--> (2,82s)` → `pousar (36,03s)` | `emitidas=16`, `perdidas=0` | **NÃO** | `pousar (SUCESSO)` | `navegacao/logs/entrega5_missao_alvo_some_aproximacao.log` |
+| **Falha 3 — Mensagens com `estavel: false` (`sempre_instavel`)** | `decolar (15,89s)` → `buscar_serpentina --[TIMEOUT]--> (10,07s)` → `pousar (38,10s)` | `emitidas=69` (todas `estavel=False`), `perdidas=0` | **NÃO** | `pousar (SUCESSO)` | `navegacao/logs/entrega5_missao_sempre_instavel.log` |
+| **Falha 4 — Perda de 10% das mensagens (`perda_10_porcento`)** | `decolar (17,41s)` → `buscar_serpentina (3,07s)` → `aproximar_alvo (3,43s)` → `liberar_carga (1,02s)` → `pousar (40,76s)` | `emitidas=28`, **`perdidas=7`** | **SIM** | `pousar (SUCESSO)` | `navegacao/logs/entrega5_missao_perda_10_porcento.log` |
+
+### Registro de `.tlog` da sessão
+- Cópia local do `.tlog` da sessão SITL arquivada em `navegacao/logs/sessao_2026-12-11.tlog` para rastreabilidade futura.
+- **Pendência para integração futura:** substituir `PercepcaoMock` pelo publicador de replay gravado em bancada pelo colega assim que disponibilizado (sem necessidade de alterar nenhum estado da FSM).

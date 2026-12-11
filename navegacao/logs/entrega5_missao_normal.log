@@ -1,0 +1,65 @@
+2026-12-11 14:40:23.109 [INFO] [missao_busca] ======================================================================
+2026-12-11 14:40:23.120 [INFO] [missao_busca] ENTREGA 5 — MISSÃO COMPLETA DE BUSCA (cenário=NORMAL)
+2026-12-11 14:40:23.120 [INFO] [missao_busca] Endpoint: udpin:127.0.0.1:14552 | Altura: 3.0m | Timeout busca: 12.0s
+2026-12-11 14:40:23.120 [INFO] [missao_busca] Arquivo de log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega5_missao_normal.log
+2026-12-11 14:40:23.120 [INFO] [missao_busca] ======================================================================
+2026-12-11 14:40:23.121 [INFO] [navegacao.enlace.link] Conectando ao enlace MAVLink em udpin:127.0.0.1:14552 (source_system=255)...
+2026-12-11 14:40:24.050 [INFO] [navegacao.enlace.link] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 14:40:24.058 [INFO] [navegacao.enlace.link] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 14:40:25.455 [INFO] [navegacao.fsm.maquina] Entrando no estado 'decolar' (timeout=35.0s).
+2026-12-11 14:40:25.455 [INFO] [navegacao.enlace.comandos] Solicitando mudança de modo para GUIDED (id=4)...
+2026-12-11 14:40:25.573 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: None -> GUIDED
+2026-12-11 14:40:25.573 [INFO] [navegacao.enlace.link] Estado de armamento: None -> DESARMADO
+2026-12-11 14:40:25.657 [INFO] [navegacao.enlace.comandos] Modo GUIDED CONFIRMADO pelo HEARTBEAT.
+2026-12-11 14:40:25.657 [INFO] [navegacao.enlace.preflight] [PREFLIGHT APROVADO] Pronto para armar (fix=6, sats=10, eph=121cm, ekf_flags=0x33f, sys_status=OK)
+2026-12-11 14:40:25.658 [INFO] [navegacao.enlace.comandos] Preflight aprovado. Enviando MAV_CMD_COMPONENT_ARM_DISARM (ARM)...
+2026-12-11 14:40:25.680 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=4] Warning: Arming Checks Disabled
+2026-12-11 14:40:25.693 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=6] Arming motors
+2026-12-11 14:40:26.372 [INFO] [navegacao.enlace.link] Estado de armamento: False -> ARMADO
+2026-12-11 14:40:26.373 [INFO] [navegacao.enlace.comandos] ARMAMENTO CONFIRMADO pelo HEARTBEAT (MAV_MODE_FLAG_SAFETY_ARMED).
+2026-12-11 14:40:26.374 [INFO] [navegacao.enlace.comandos] Enviando MAV_CMD_NAV_TAKEOFF para 3.00 m...
+2026-12-11 14:40:26.374 [INFO] [navegacao.fsm.estados.decolar] Decolagem comandada para 3.00 m (limiar=2.85 m).
+2026-12-11 14:40:39.961 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=6] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+2026-12-11 14:40:39.969 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=6] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+2026-12-11 14:40:42.004 [INFO] [navegacao.fsm.estados.decolar] Decolagem concluída: altitude=3.08 m estável por 1.0 s.
+2026-12-11 14:40:42.005 [INFO] [navegacao.fsm.estados.decolar] Saindo de Decolar com resultado=SUCESSO.
+2026-12-11 14:40:42.005 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: decolar --[SUCESSO]--> buscar_serpentina (tempo=16.550s)
+2026-12-11 14:40:42.006 [INFO] [navegacao.fsm.maquina] Entrando no estado 'buscar_serpentina' (timeout=12.0s).
+2026-12-11 14:40:42.008 [INFO] [navegacao.fsm.estados.buscar_serpentina] Iniciando BuscarSerpentina (largura=4.0m, passo=1.5m, alvo=ALVO_01, segmentos=7).
+2026-12-11 14:40:45.094 [INFO] [navegacao.fsm.estados.buscar_serpentina] Alvo confirmado na busca em serpentina: {'timestamp_ms': 1797010845094, 'target_id': 'ALVO_01', 'erro_frente': 0.6, 'erro_lateral': -0.4, 'confidence': 0.94, 'estavel': True}
+2026-12-11 14:40:45.095 [INFO] [navegacao.fsm.estados.buscar_serpentina] Saindo de BuscarSerpentina (resultado=SUCESSO).
+2026-12-11 14:40:45.096 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: buscar_serpentina --[SUCESSO]--> aproximar_alvo (tempo=3.089s)
+2026-12-11 14:40:45.096 [INFO] [navegacao.fsm.maquina] Entrando no estado 'aproximar_alvo' (timeout=20.0s).
+2026-12-11 14:40:45.102 [INFO] [navegacao.fsm.estados.aproximar_alvo] Iniciando AproximarAlvo (tol=0.20m, M=5, kp=0.50, v_max=0.50m/s, zona_morta=0.05m).
+2026-12-11 14:40:48.420 [INFO] [navegacao.fsm.estados.aproximar_alvo] Aproximação concluída: erro=0.122m < 0.20m por 5 quadros seguidos.
+2026-12-11 14:40:48.421 [INFO] [navegacao.fsm.estados.aproximar_alvo] Saindo de AproximarAlvo (resultado=SUCESSO).
+2026-12-11 14:40:48.432 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: aproximar_alvo --[SUCESSO]--> liberar_carga (tempo=3.324s)
+2026-12-11 14:40:48.432 [INFO] [navegacao.fsm.maquina] Entrando no estado 'liberar_carga' (timeout=10.0s).
+2026-12-11 14:40:48.464 [INFO] [navegacao.fsm.estados.liberar_carga] Servo canal=9 comandado para PWM=1900.
+2026-12-11 14:40:49.488 [INFO] [navegacao.fsm.estados.liberar_carga] Liberação de carga concluída (canal=9, pwm=1900, confirmado_raw=True).
+2026-12-11 14:40:49.488 [INFO] [navegacao.fsm.estados.liberar_carga] Saindo de LiberarCarga (resultado=SUCESSO).
+2026-12-11 14:40:49.488 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: liberar_carga --[SUCESSO]--> pousar (tempo=1.056s)
+2026-12-11 14:40:49.489 [INFO] [navegacao.fsm.maquina] Entrando no estado 'pousar' (timeout=60.0s).
+2026-12-11 14:40:49.489 [INFO] [navegacao.enlace.comandos] Solicitando mudança de modo para LAND (id=9)...
+2026-12-11 14:40:49.533 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: GUIDED -> LAND
+2026-12-11 14:40:49.535 [WARNING] [navegacao.enlace.link] [STATUSTEXT sev=6] PrecLand: Failsafe Measures
+2026-12-11 14:40:49.600 [INFO] [navegacao.enlace.comandos] Modo LAND CONFIRMADO pelo HEARTBEAT.
+2026-12-11 14:40:49.600 [INFO] [navegacao.fsm.estados.pousar] Modo LAND confirmado; aguardando toque no solo e desarme.
+2026-12-11 14:41:24.294 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=6] Disarming motors
+2026-12-11 14:41:25.750 [INFO] [navegacao.enlace.link] Estado de armamento: True -> DESARMADO
+2026-12-11 14:41:25.780 [INFO] [navegacao.fsm.estados.pousar] Pouso concluído: aeronave desarmada (altitude=-0.11 m).
+2026-12-11 14:41:25.781 [INFO] [navegacao.fsm.estados.pousar] Saindo de Pousar (resultado=SUCESSO).
+2026-12-11 14:41:25.781 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: pousar --[SUCESSO]--> FIM (tempo=36.922s)
+2026-12-11 14:41:25.782 [INFO] [missao_busca] ======================================================================
+2026-12-11 14:41:25.782 [INFO] [missao_busca] RESUMO DA MISSÃO (cenário=NORMAL)
+2026-12-11 14:41:25.782 [INFO] [missao_busca]   decolar --[SUCESSO]--> buscar_serpentina (16.550s)
+2026-12-11 14:41:25.782 [INFO] [missao_busca]   buscar_serpentina --[SUCESSO]--> aproximar_alvo (3.089s)
+2026-12-11 14:41:25.783 [INFO] [missao_busca]   aproximar_alvo --[SUCESSO]--> liberar_carga (3.324s)
+2026-12-11 14:41:25.783 [INFO] [missao_busca]   liberar_carga --[SUCESSO]--> pousar (1.056s)
+2026-12-11 14:41:25.783 [INFO] [missao_busca]   pousar --[SUCESSO]--> FIM (36.922s)
+2026-12-11 14:41:25.783 [INFO] [missao_busca]   Percepção mock: emitidas=34 | perdidas=0
+2026-12-11 14:41:25.796 [INFO] [missao_busca]   Carga liberada: SIM
+2026-12-11 14:41:25.796 [INFO] [missao_busca]   Estado final: pousar (SUCESSO)
+2026-12-11 14:41:25.796 [INFO] [missao_busca] ======================================================================
+2026-12-11 14:41:25.796 [INFO] [navegacao.enlace.link] Encerrando Link MAVLink...
+2026-12-11 14:41:26.050 [INFO] [navegacao.enlace.link] Link MAVLink encerrado.
