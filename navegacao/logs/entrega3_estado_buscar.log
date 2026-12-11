@@ -1,0 +1,19 @@
+2026-12-11 14:10:50.662 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:10:50.662 [INFO] [testa_estado] ENTREGA 3 — TESTE ISOLADO DE ESTADO: BUSCAR
+2026-12-11 14:10:50.663 [INFO] [testa_estado] Endpoint: udpin:127.0.0.1:14552 | Timeout: 30.0s | Log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega3_estado_buscar.log
+2026-12-11 14:10:50.663 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:10:50.665 [INFO] [navegacao.enlace.link] Conectando ao enlace MAVLink em udpin:127.0.0.1:14552 (source_system=255)...
+2026-12-11 14:10:51.524 [INFO] [navegacao.enlace.link] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 14:10:51.538 [INFO] [navegacao.enlace.link] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 14:10:52.924 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: None -> GUIDED
+2026-12-11 14:10:52.926 [INFO] [navegacao.enlace.link] Estado de armamento: None -> ARMADO
+2026-12-11 14:10:53.549 [INFO] [navegacao.fsm.maquina] Entrando no estado 'buscar_serpentina' (timeout=30.0s).
+2026-12-11 14:10:53.551 [INFO] [navegacao.fsm.estados.buscar_serpentina] Iniciando BuscarSerpentina (largura=4.0m, passo=1.5m, alvo=ALVO_01, segmentos=7).
+2026-12-11 14:10:56.605 [INFO] [navegacao.fsm.estados.buscar_serpentina] Alvo confirmado na busca em serpentina: {'target_id': 'ALVO_01', 'erro_frente': 0.4, 'erro_lateral': -0.3, 'confidence': 0.92, 'estavel': True}
+2026-12-11 14:10:56.606 [INFO] [navegacao.fsm.estados.buscar_serpentina] Saindo de BuscarSerpentina (resultado=SUCESSO).
+2026-12-11 14:10:56.607 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: buscar_serpentina --[SUCESSO]--> FIM (tempo=3.057s)
+2026-12-11 14:10:56.607 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:10:56.608 [INFO] [testa_estado] RESULTADO FINAL: estado=buscar_serpentina | resultado=SUCESSO | dados={'alvo_encontrado': {'target_id': 'ALVO_01', 'erro_frente': 0.4, 'erro_lateral': -0.3, 'confidence': 0.92, 'estavel': True}}
+2026-12-11 14:10:56.608 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:10:56.608 [INFO] [navegacao.enlace.link] Encerrando Link MAVLink...
+2026-12-11 14:10:57.558 [INFO] [navegacao.enlace.link] Link MAVLink encerrado.

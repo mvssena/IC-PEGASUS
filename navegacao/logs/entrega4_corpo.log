@@ -1,0 +1,34 @@
+2026-12-11 14:22:52.924 [INFO] [teste_entrega4] ======================================================================
+2026-12-11 14:22:52.925 [INFO] [teste_entrega4] ENTREGA 4 — TESTE: CORPO | Endpoint: udpin:127.0.0.1:14552
+2026-12-11 14:22:52.926 [INFO] [teste_entrega4] Arquivo de log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega4_corpo.log
+2026-12-11 14:22:52.926 [INFO] [teste_entrega4] ======================================================================
+2026-12-11 14:22:52.926 [INFO] [navegacao.enlace.link] Conectando ao enlace MAVLink em udpin:127.0.0.1:14552 (source_system=255)...
+2026-12-11 14:22:54.001 [INFO] [navegacao.enlace.link] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 14:22:54.014 [INFO] [navegacao.enlace.link] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 14:22:55.390 [INFO] [teste_entrega4] --- [ENTREGA 4 / CORPO] Validando MAV_FRAME_BODY_NED (streaming >= 5 Hz) e BODY_OFFSET_NED ---
+2026-12-11 14:22:55.391 [INFO] [navegacao.fsm.maquina] Entrando no estado 'decolar' (timeout=35.0s).
+2026-12-11 14:22:55.391 [INFO] [navegacao.enlace.comandos] Solicitando mudança de modo para GUIDED (id=4)...
+2026-12-11 14:22:55.438 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: None -> GUIDED
+2026-12-11 14:22:55.441 [INFO] [navegacao.enlace.link] Estado de armamento: None -> DESARMADO
+2026-12-11 14:22:55.509 [INFO] [navegacao.enlace.comandos] Modo GUIDED CONFIRMADO pelo HEARTBEAT.
+2026-12-11 14:22:55.510 [INFO] [navegacao.enlace.preflight] [PREFLIGHT APROVADO] Pronto para armar (fix=6, sats=10, eph=121cm, ekf_flags=0x33f, sys_status=OK)
+2026-12-11 14:22:55.510 [INFO] [navegacao.enlace.comandos] Preflight aprovado. Enviando MAV_CMD_COMPONENT_ARM_DISARM (ARM)...
+2026-12-11 14:22:55.599 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=4] Warning: Arming Checks Disabled
+2026-12-11 14:22:55.600 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=6] Arming motors
+2026-12-11 14:22:56.441 [INFO] [navegacao.enlace.link] Estado de armamento: False -> ARMADO
+2026-12-11 14:22:56.532 [INFO] [navegacao.enlace.comandos] ARMAMENTO CONFIRMADO pelo HEARTBEAT (MAV_MODE_FLAG_SAFETY_ARMED).
+2026-12-11 14:22:56.533 [INFO] [navegacao.enlace.comandos] Enviando MAV_CMD_NAV_TAKEOFF para 3.00 m...
+2026-12-11 14:22:56.533 [INFO] [navegacao.fsm.estados.decolar] Decolagem comandada para 3.00 m (limiar=2.85 m).
+2026-12-11 14:23:09.768 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=6] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+2026-12-11 14:23:09.789 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=6] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+2026-12-11 14:23:11.638 [INFO] [navegacao.fsm.estados.decolar] Decolagem concluída: altitude=2.98 m estável por 1.0 s.
+2026-12-11 14:23:11.639 [INFO] [navegacao.fsm.estados.decolar] Saindo de Decolar com resultado=SUCESSO.
+2026-12-11 14:23:11.639 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: decolar --[SUCESSO]--> FIM (tempo=16.248s)
+2026-12-11 14:23:11.639 [INFO] [teste_entrega4] Estado inicial no ar: alt=2.98m | LOCAL_NED=(x=2.44, y=0.59, z=-2.98)
+2026-12-11 14:23:14.650 [INFO] [teste_entrega4] [1/4] BODY_NED +x (frente, 0.5 m/s x 3s): taxa=9.64 Hz | deslocamento_xy=0.23 m
+2026-12-11 14:23:18.735 [INFO] [teste_entrega4] [2/4] BODY_NED +y (direita, 0.5 m/s x 3s): taxa=9.45 Hz | deslocamento_xy=0.57 m
+2026-12-11 14:23:23.263 [INFO] [teste_entrega4] [3/4] BODY_NED -z (subir, vz=-0.4 m/s x 2.5s): taxa=9.90 Hz | alt: 3.09m -> 3.50m (delta=+0.41m)
+2026-12-11 14:23:26.654 [INFO] [teste_entrega4] [4/4] BODY_OFFSET_NED (dx=+1.0m): deslocamento_xy=0.61 m
+2026-12-11 14:23:26.654 [INFO] [teste_entrega4] RESULTADO ENTREGA 4 (CORPO): CONCLUÍDO (streaming 9.45–9.90 Hz >= 5 Hz).
+2026-12-11 14:23:26.655 [INFO] [navegacao.enlace.link] Encerrando Link MAVLink...
+2026-12-11 14:23:27.009 [INFO] [navegacao.enlace.link] Link MAVLink encerrado.
