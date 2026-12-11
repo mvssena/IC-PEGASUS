@@ -109,3 +109,21 @@
 | `AproximarAlvo` | `--estado aproximar` | **SUCESSO** | `3,375 s` | `erro=0,114 m < 0,20 m` mantido por `5` quadros seguidos | `navegacao/logs/entrega3_estado_aproximar.log` |
 | `LiberarCarga` | `--estado liberar --canal 9 --pwm 1900` | **SUCESSO** | `1,009 s` | `canal=9`, `pwm=1900`, `confirmado_servo_raw=True` (via `SERVO_OUTPUT_RAW` com `SERVO9_FUNCTION=0`) | `navegacao/logs/entrega3_estado_liberar.log` |
 | `Pousar` | `--estado pousar --timeout 60` | **SUCESSO** | `33,142 s` | `GUIDED -> LAND` confirmado, motores desarmados a `altitude=0,05 m` | `navegacao/logs/entrega3_estado_pousar.log` |
+
+---
+
+## Entrega 4 — Deslocamento em Referencial de Corpo, Controlador e Servo (11/12/2026)
+
+- **Objetivo:** Validar comandos em `MAV_FRAME_BODY_NED` (8, máscara `0b0000111111000111`) com streaming contínuo ≥ 5 Hz, `MAV_FRAME_BODY_OFFSET_NED` (9, máscara `0b0000111111111000`), convenção de sinal do eixo `z` NED (`z` negativo sobe), controlador proporcional de `AproximarAlvo` (zona morta, saturação `v_max`, filtro `estavel == True` e perda de alvo → `FALHA`), e medição de latência do servo (`MAV_CMD_DO_SET_SERVO` com `SERVO9_FUNCTION=0`).
+- **Arquivos criados:**
+  - `navegacao/testes/teste_entrega4_corpo_e_servo.py`
+  - `navegacao/testes/test_entrega4_unitario.py` (4/4 testes unitários OK)
+
+### Resultados das execuções no SITL + Gazebo (11/12/2026)
+
+| Teste | O que foi validado | Resultado | Métricas medidas | Log salvo |
+| --- | --- | --- | --- | --- |
+| `--teste corpo` | `BODY_NED` (`+x`, `+y`, `-z`) em streaming contínuo + `BODY_OFFSET_NED` (`dx=+1m`) | **CONCLUÍDO** | Streaming **`9,45–9,90 Hz`** (≥ 5 Hz); `-z` (`vz=-0,4 m/s`) subiu de `3,09 m` → `3,50 m` (`+0,41 m`); `BODY_OFFSET_NED` deslocou `0,61 m` | `navegacao/logs/entrega4_corpo.log` |
+| `--teste controlador` | `AproximarAlvo` (`kp=0,5`, `v_max=0,5`, `zona_morta=0,05`) — Subcaso A (`estavel=False` → convergência) e Subcaso B (perda de alvo) | **PASSOU** | Subcaso A: **`SUCESSO`** (`erro=0,093 m < 0,20 m` por 5 quadros, `5,107 s`); Subcaso B: **`FALHA`** controlada após 11 ciclos perdidos (`2,566 s`) | `navegacao/logs/entrega4_controlador.log` |
+| `--teste servo` | `MAV_CMD_DO_SET_SERVO` canal 9 (`1100 → 1900 → 1100`) com `SERVO9_FUNCTION=0` | **CONFIRMADO** | Neutro `1100`: `276,9 ms`; Liberação `1900`: **`502,7 ms`**; Retorno `1100`: `270,2 ms` (confirmado em `SERVO_OUTPUT_RAW`) | `navegacao/logs/entrega4_servo.log` |
+| `--teste pousar` | Retorno ao solo e desarme após os ensaios | **SUCESSO** | `GUIDED -> LAND`, desarmado a `altitude=0,24 m` (`37,847 s`) | `navegacao/logs/entrega4_pousar.log` |

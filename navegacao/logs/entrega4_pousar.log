@@ -1,0 +1,22 @@
+2026-12-11 14:24:33.905 [INFO] [teste_entrega4] ======================================================================
+2026-12-11 14:24:33.913 [INFO] [teste_entrega4] ENTREGA 4 — TESTE: POUSAR | Endpoint: udpin:127.0.0.1:14552
+2026-12-11 14:24:33.913 [INFO] [teste_entrega4] Arquivo de log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega4_pousar.log
+2026-12-11 14:24:33.913 [INFO] [teste_entrega4] ======================================================================
+2026-12-11 14:24:33.913 [INFO] [navegacao.enlace.link] Conectando ao enlace MAVLink em udpin:127.0.0.1:14552 (source_system=255)...
+2026-12-11 14:24:34.171 [INFO] [navegacao.enlace.link] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 14:24:34.179 [INFO] [navegacao.enlace.link] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 14:24:36.184 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: None -> GUIDED
+2026-12-11 14:24:36.184 [INFO] [navegacao.enlace.link] Estado de armamento: None -> ARMADO
+2026-12-11 14:24:36.199 [INFO] [navegacao.fsm.maquina] Entrando no estado 'pousar' (timeout=60.0s).
+2026-12-11 14:24:36.199 [INFO] [navegacao.enlace.comandos] Solicitando mudança de modo para LAND (id=9)...
+2026-12-11 14:24:36.332 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: GUIDED -> LAND
+2026-12-11 14:24:36.333 [WARNING] [navegacao.enlace.link] [STATUSTEXT sev=6] PrecLand: Failsafe Measures
+2026-12-11 14:24:36.415 [INFO] [navegacao.enlace.comandos] Modo LAND CONFIRMADO pelo HEARTBEAT.
+2026-12-11 14:24:36.415 [INFO] [navegacao.fsm.estados.pousar] Modo LAND confirmado; aguardando toque no solo e desarme.
+2026-12-11 14:25:11.667 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=6] Disarming motors
+2026-12-11 14:25:11.739 [INFO] [navegacao.enlace.link] Estado de armamento: True -> DESARMADO
+2026-12-11 14:25:13.391 [INFO] [navegacao.fsm.estados.pousar] Pouso concluído: aeronave desarmada (altitude=0.24 m).
+2026-12-11 14:25:13.391 [INFO] [navegacao.fsm.estados.pousar] Saindo de Pousar (resultado=SUCESSO).
+2026-12-11 14:25:13.392 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: pousar --[SUCESSO]--> FIM (tempo=37.847s)
+2026-12-11 14:25:13.392 [INFO] [navegacao.enlace.link] Encerrando Link MAVLink...
+2026-12-11 14:25:13.640 [INFO] [navegacao.enlace.link] Link MAVLink encerrado.

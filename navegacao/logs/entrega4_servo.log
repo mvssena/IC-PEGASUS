@@ -1,0 +1,16 @@
+2026-12-11 14:24:10.729 [INFO] [teste_entrega4] ======================================================================
+2026-12-11 14:24:10.730 [INFO] [teste_entrega4] ENTREGA 4 — TESTE: SERVO | Endpoint: udpin:127.0.0.1:14552
+2026-12-11 14:24:10.730 [INFO] [teste_entrega4] Arquivo de log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega4_servo.log
+2026-12-11 14:24:10.730 [INFO] [teste_entrega4] ======================================================================
+2026-12-11 14:24:10.730 [INFO] [navegacao.enlace.link] Conectando ao enlace MAVLink em udpin:127.0.0.1:14552 (source_system=255)...
+2026-12-11 14:24:11.722 [INFO] [navegacao.enlace.link] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 14:24:11.740 [INFO] [navegacao.enlace.link] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 14:24:13.786 [INFO] [teste_entrega4] --- [ENTREGA 4 / SERVO] Medindo tempo comando -> SERVO_OUTPUT_RAW (canal=9, 1100 -> 1900 -> 1100) ---
+2026-12-11 14:24:13.910 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: None -> GUIDED
+2026-12-11 14:24:13.911 [INFO] [navegacao.enlace.link] Estado de armamento: None -> ARMADO
+2026-12-11 14:24:14.064 [INFO] [teste_entrega4] [1/3] Posição neutra (PWM=1100): confirmado=True | valor_lido=1100 | latencia=276.9 ms
+2026-12-11 14:24:15.068 [INFO] [teste_entrega4] [2/3] Liberação (PWM=1900): confirmado=True | valor_lido=1900 | latencia=502.7 ms
+2026-12-11 14:24:15.891 [INFO] [teste_entrega4] [3/3] Retorno neutro (PWM=1100): confirmado=True | valor_lido=1100 | latencia=270.2 ms
+2026-12-11 14:24:15.891 [INFO] [teste_entrega4] RESULTADO ENTREGA 4 (SERVO): CONFIRMADO (latência liberação=502.7 ms).
+2026-12-11 14:24:15.891 [INFO] [navegacao.enlace.link] Encerrando Link MAVLink...
+2026-12-11 14:24:16.763 [INFO] [navegacao.enlace.link] Link MAVLink encerrado.

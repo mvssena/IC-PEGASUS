@@ -1,0 +1,35 @@
+2026-12-11 14:23:37.738 [INFO] [teste_entrega4] ======================================================================
+2026-12-11 14:23:37.739 [INFO] [teste_entrega4] ENTREGA 4 — TESTE: CONTROLADOR | Endpoint: udpin:127.0.0.1:14552
+2026-12-11 14:23:37.739 [INFO] [teste_entrega4] Arquivo de log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega4_controlador.log
+2026-12-11 14:23:37.739 [INFO] [teste_entrega4] ======================================================================
+2026-12-11 14:23:37.739 [INFO] [navegacao.enlace.link] Conectando ao enlace MAVLink em udpin:127.0.0.1:14552 (source_system=255)...
+2026-12-11 14:23:40.078 [INFO] [navegacao.enlace.link] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 14:23:40.120 [INFO] [navegacao.enlace.link] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 14:23:42.131 [INFO] [teste_entrega4] --- [ENTREGA 4 / CONTROLADOR] AproximarAlvo (kp=0.50, v_max=0.50, zona_morta=0.05) ---
+2026-12-11 14:23:42.138 [INFO] [navegacao.fsm.maquina] Entrando no estado 'decolar' (timeout=35.0s).
+2026-12-11 14:23:42.141 [INFO] [navegacao.enlace.comandos] Solicitando mudança de modo para GUIDED (id=4)...
+2026-12-11 14:23:42.407 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: None -> GUIDED
+2026-12-11 14:23:42.415 [INFO] [navegacao.enlace.link] Estado de armamento: None -> ARMADO
+2026-12-11 14:23:42.451 [INFO] [navegacao.enlace.comandos] Modo GUIDED CONFIRMADO pelo HEARTBEAT.
+2026-12-11 14:23:42.452 [INFO] [navegacao.enlace.preflight] [PREFLIGHT APROVADO] Pronto para armar (fix=6, sats=10, eph=121cm, ekf_flags=0x37f, sys_status=OK)
+2026-12-11 14:23:42.452 [INFO] [navegacao.enlace.comandos] Preflight aprovado. Enviando MAV_CMD_COMPONENT_ARM_DISARM (ARM)...
+2026-12-11 14:23:42.452 [INFO] [navegacao.enlace.comandos] ARMAMENTO CONFIRMADO pelo HEARTBEAT (MAV_MODE_FLAG_SAFETY_ARMED).
+2026-12-11 14:23:42.452 [INFO] [navegacao.enlace.comandos] Enviando MAV_CMD_NAV_TAKEOFF para 3.00 m...
+2026-12-11 14:23:42.460 [INFO] [navegacao.fsm.estados.decolar] Decolagem comandada para 3.00 m (limiar=2.85 m).
+2026-12-11 14:23:43.493 [INFO] [navegacao.fsm.estados.decolar] Decolagem concluída: altitude=3.52 m estável por 1.0 s.
+2026-12-11 14:23:43.495 [INFO] [navegacao.fsm.estados.decolar] Saindo de Decolar com resultado=SUCESSO.
+2026-12-11 14:23:43.495 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: decolar --[SUCESSO]--> FIM (tempo=1.357s)
+2026-12-11 14:23:43.495 [INFO] [navegacao.fsm.maquina] Entrando no estado 'aproximar_alvo' (timeout=20.0s).
+2026-12-11 14:23:43.495 [INFO] [navegacao.fsm.estados.aproximar_alvo] Iniciando AproximarAlvo (tol=0.20m, M=5, kp=0.50, v_max=0.50m/s, zona_morta=0.05m).
+2026-12-11 14:23:48.601 [INFO] [navegacao.fsm.estados.aproximar_alvo] Aproximação concluída: erro=0.093m < 0.20m por 5 quadros seguidos.
+2026-12-11 14:23:48.602 [INFO] [navegacao.fsm.estados.aproximar_alvo] Saindo de AproximarAlvo (resultado=SUCESSO).
+2026-12-11 14:23:48.602 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: aproximar_alvo --[SUCESSO]--> FIM (tempo=5.107s)
+2026-12-11 14:23:48.602 [INFO] [teste_entrega4] [SUBCASO A - estavel=False -> convergencia] resultado=SUCESSO | dados={'erro_final_aproximacao_m': 0.09294535593712697}
+2026-12-11 14:23:48.603 [INFO] [navegacao.fsm.maquina] Entrando no estado 'aproximar_alvo' (timeout=15.0s).
+2026-12-11 14:23:48.603 [INFO] [navegacao.fsm.estados.aproximar_alvo] Iniciando AproximarAlvo (tol=0.20m, M=5, kp=0.50, v_max=0.50m/s, zona_morta=0.05m).
+2026-12-11 14:23:51.168 [WARNING] [navegacao.fsm.estados.aproximar_alvo] Alvo perdido/instável por 11 ciclos (> 10). Retornando FALHA.
+2026-12-11 14:23:51.169 [INFO] [navegacao.fsm.estados.aproximar_alvo] Saindo de AproximarAlvo (resultado=FALHA).
+2026-12-11 14:23:51.169 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: aproximar_alvo --[FALHA]--> FIM (tempo=2.566s)
+2026-12-11 14:23:51.169 [INFO] [teste_entrega4] [SUBCASO B - perda de alvo] resultado=FALHA (esperado=FALHA)
+2026-12-11 14:23:51.170 [INFO] [navegacao.enlace.link] Encerrando Link MAVLink...
+2026-12-11 14:23:52.181 [INFO] [navegacao.enlace.link] Link MAVLink encerrado.
