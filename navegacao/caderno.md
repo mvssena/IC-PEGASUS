@@ -48,3 +48,42 @@
 1. **Mascaramento de heartbeat pelo MAVProxy:** enquanto o MAVProxy permanece com `heartbeat` ativo (`type=6`, `sysid=255`), ele continua mantendo o temporizador de GCS vivo na controladora, mascarando falhas do script Python. É obrigatório desativá-lo (`set heartbeat 0`) ou testar sem MAVProxy.
 2. **Real-Time Factor (RTF) do Gazebo no WSL2:** nos ensaios acoplados ao Gazebo, o intervalo real entre heartbeats de 1 Hz da controladora foi de ~2,1–2,3 s (`RTF ≈ 0,44×`). Como `FS_GCS_TIMEOUT = 5,0 s` opera no relógio simulado, um bloqueio de 10 s reais equivale a ~4,4 s simulados; no Gazebo foi necessário `--bloqueio 15` (onde `GCS Failsafe` e `GUIDED -> RTL` também foram confirmados às 12:14:59).
 3. **Pré-armamento / EKF:** tentar armar antes de `EKF3 IMU0 is using GPS` gera `Arm: Need Position Estimate`; isso reforça a necessidade da Entrega 2 (`preflight.py`).
+
+---
+
+## Entrega 2 — Verificação de Prontidão (`preflight.py`) e Armamento Seguro (`comandos.py`) (11/12/2026)
+
+- **Objetivo:** Implementar verificação explícita de prontidão antes de armar (`GPS_RAW_INT`, `EKF_STATUS_REPORT`, `SYS_STATUS`, todos com `idade < 2,0 s`) com motivo legível de recusa, além da sequência segura em `comandos.py` (`set_mode("GUIDED")` confirmado por `HEARTBEAT` → `pronto_para_armar()` → `ARM` confirmado por `HEARTBEAT` + monitoramento de `STATUSTEXT`).
+- **Arquivos criados:**
+  - `navegacao/enlace/preflight.py`
+  - `navegacao/enlace/comandos.py`
+  - `navegacao/testes/teste_entrega2_preflight.py`
+  - `navegacao/testes/test_entrega2_unitario.py` (9/9 testes unitários OK)
+
+### Resultados das execuções no SITL + Gazebo (11/12/2026)
+
+| Caso | Condição no SITL | Telemetria medida | `pronto_para_armar()` | `armar()` | Log salvo |
+| --- | --- | --- | --- | --- | --- |
+| **Caso de recusa (`--modo recusa`)** | `SIM_GPS_DISABLE = 1` | `fix_type=1`, `sats=3`, `eph=121 cm`, `ekf=0xa7`, `sys_falhas=0x0`, idades ≤ 0,08 s | **Reprovado** (`GPS_RAW_INT: fix_type insuficiente (1 < 3)`) | **Abortado** (`armado=False`; comando ARM não enviado) | `navegacao/logs/entrega2_preflight_recusa.log` |
+| **Caso aprovado (`--modo normal`)** | `SIM_GPS_DISABLE = 0` | `fix_type=6`, `sats=10`, `eph=121 cm`, `ekf=0x33f`, `sys_falhas=0x0`, idades ≤ 0,19 s | **Aprovado** | **Confirmado** (`GUIDED` + `ARM` + `DISARM` confirmados pelo `HEARTBEAT`) | `navegacao/logs/entrega2_preflight_aprovado.log` |
+
+### Trechos-chave dos logs
+
+**Recusa (`entrega2_preflight_recusa.log`):**
+```text
+2026-12-11 13:57:10.404 [INFO] [MainThread]   [GPS_RAW_INT] idade=0.07s | fix_type=1 | sats=3 | eph=121 cm
+2026-12-11 13:57:10.404 [INFO] [MainThread]   [EKF_STATUS_REPORT] idade=0.05s | flags=0xa7
+2026-12-11 13:57:10.505 [INFO] [MainThread] Modo GUIDED CONFIRMADO pelo HEARTBEAT.
+2026-12-11 13:57:10.507 [ERROR] [MainThread] ARMAMENTO ABORTADO pelo preflight: GPS_RAW_INT: fix_type insuficiente (1 < 3)
+2026-12-11 13:57:10.508 [INFO] [MainThread] FIM DO TESTE ENTREGA 2 (modo=RECUSA) | armado=False
+```
+
+**Aprovado (`entrega2_preflight_aprovado.log`):**
+```text
+2026-12-11 13:57:51.761 [INFO] [MainThread]   [GPS_RAW_INT] idade=0.16s | fix_type=6 | sats=10 | eph=121 cm
+2026-12-11 13:57:51.762 [INFO] [MainThread]   [EKF_STATUS_REPORT] idade=0.11s | flags=0x33f
+2026-12-11 13:57:51.762 [INFO] [MainThread] [PREFLIGHT APROVADO] Pronto para armar (fix=6, sats=10, eph=121cm, ekf_flags=0x33f, sys_status=OK)
+2026-12-11 13:57:52.355 [INFO] [Link-Leitor] Estado de armamento: False -> ARMADO
+2026-12-11 13:57:52.373 [INFO] [MainThread] ARMAMENTO CONFIRMADO pelo HEARTBEAT (MAV_MODE_FLAG_SAFETY_ARMED).
+2026-12-11 13:57:55.586 [INFO] [MainThread] DESARME CONFIRMADO pelo HEARTBEAT.
+```

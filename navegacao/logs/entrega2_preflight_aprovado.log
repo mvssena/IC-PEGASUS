@@ -1,0 +1,34 @@
+2026-12-11 13:57:48.879 [INFO] [MainThread] ======================================================================
+2026-12-11 13:57:48.879 [INFO] [MainThread] ENTREGA 2 — PREFLIGHT E ARMAMENTO SEGURO (modo=NORMAL)
+2026-12-11 13:57:48.880 [INFO] [MainThread] Endpoint: udpin:127.0.0.1:14552 | Arquivo de log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega2_preflight_aprovado.log
+2026-12-11 13:57:48.880 [INFO] [MainThread] ======================================================================
+2026-12-11 13:57:48.880 [INFO] [MainThread] Conectando ao enlace MAVLink em udpin:127.0.0.1:14552 (source_system=255)...
+2026-12-11 13:57:49.313 [INFO] [MainThread] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 13:57:49.340 [INFO] [MainThread] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 13:57:49.342 [INFO] [MainThread] Aguardando 3.0 s para receber GPS_RAW_INT, EKF_STATUS_REPORT e SYS_STATUS...
+2026-12-11 13:57:50.712 [INFO] [Link-Leitor] Mudança de modo da aeronave: None -> GUIDED
+2026-12-11 13:57:50.712 [INFO] [Link-Leitor] Estado de armamento: None -> DESARMADO
+2026-12-11 13:57:51.761 [INFO] [MainThread]   [GPS_RAW_INT] idade=0.16s | fix_type=6 | sats=10 | eph=121 cm
+2026-12-11 13:57:51.762 [INFO] [MainThread]   [EKF_STATUS_REPORT] idade=0.11s | flags=0x33f
+2026-12-11 13:57:51.762 [INFO] [MainThread]   [SYS_STATUS] idade=0.19s | present=0x5771fdaf enabled=0x4261fdaf health=0x4771fdaf falhas=0x0
+2026-12-11 13:57:51.762 [INFO] [MainThread] [PREFLIGHT APROVADO] Pronto para armar (fix=6, sats=10, eph=121cm, ekf_flags=0x33f, sys_status=OK)
+2026-12-11 13:57:51.762 [INFO] [MainThread] Resultado pronto_para_armar(): aprovado=True | motivo=Pronto para armar (fix=6, sats=10, eph=121cm, ekf_flags=0x33f, sys_status=OK)
+2026-12-11 13:57:51.762 [INFO] [MainThread] Solicitando mudança de modo para GUIDED (id=4)...
+2026-12-11 13:57:51.763 [INFO] [MainThread] Modo GUIDED CONFIRMADO pelo HEARTBEAT.
+2026-12-11 13:57:51.763 [INFO] [MainThread] [PREFLIGHT APROVADO] Pronto para armar (fix=6, sats=10, eph=121cm, ekf_flags=0x33f, sys_status=OK)
+2026-12-11 13:57:51.763 [INFO] [MainThread] Preflight aprovado. Enviando MAV_CMD_COMPONENT_ARM_DISARM (ARM)...
+2026-12-11 13:57:51.784 [INFO] [Link-Leitor] [STATUSTEXT sev=4] Warning: Arming Checks Disabled
+2026-12-11 13:57:51.790 [INFO] [Link-Leitor] [STATUSTEXT sev=6] Arming motors
+2026-12-11 13:57:52.355 [INFO] [Link-Leitor] Estado de armamento: False -> ARMADO
+2026-12-11 13:57:52.373 [INFO] [MainThread] ARMAMENTO CONFIRMADO pelo HEARTBEAT (MAV_MODE_FLAG_SAFETY_ARMED).
+2026-12-11 13:57:52.373 [INFO] [MainThread] Resultado armar(): sucesso=True | detalhe=Aeronave armada e confirmada em GUIDED
+2026-12-11 13:57:52.373 [INFO] [MainThread] Aeronave armada e confirmada! Aguardando 3 s antes de desarmar com segurança...
+2026-12-11 13:57:55.376 [INFO] [MainThread] Enviando MAV_CMD_COMPONENT_ARM_DISARM (DISARM)...
+2026-12-11 13:57:55.386 [INFO] [Link-Leitor] [STATUSTEXT sev=6] Disarming motors
+2026-12-11 13:57:55.535 [INFO] [Link-Leitor] Estado de armamento: True -> DESARMADO
+2026-12-11 13:57:55.586 [INFO] [MainThread] DESARME CONFIRMADO pelo HEARTBEAT.
+2026-12-11 13:57:55.588 [INFO] [MainThread] ======================================================================
+2026-12-11 13:57:55.588 [INFO] [MainThread] FIM DO TESTE ENTREGA 2 (modo=NORMAL) | armado=True
+2026-12-11 13:57:55.589 [INFO] [MainThread] ======================================================================
+2026-12-11 13:57:55.589 [INFO] [MainThread] Encerrando Link MAVLink...
+2026-12-11 13:57:55.790 [INFO] [MainThread] Link MAVLink encerrado.

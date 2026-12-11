@@ -1,0 +1,26 @@
+2026-12-11 13:57:06.069 [INFO] [MainThread] ======================================================================
+2026-12-11 13:57:06.080 [INFO] [MainThread] ENTREGA 2 — PREFLIGHT E ARMAMENTO SEGURO (modo=RECUSA)
+2026-12-11 13:57:06.080 [INFO] [MainThread] Endpoint: udpin:127.0.0.1:14552 | Arquivo de log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega2_preflight_recusa.log
+2026-12-11 13:57:06.080 [INFO] [MainThread] ======================================================================
+2026-12-11 13:57:06.080 [INFO] [MainThread] Conectando ao enlace MAVLink em udpin:127.0.0.1:14552 (source_system=255)...
+2026-12-11 13:57:07.398 [INFO] [MainThread] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 13:57:07.399 [INFO] [MainThread] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 13:57:07.401 [INFO] [MainThread] Aguardando 3.0 s para receber GPS_RAW_INT, EKF_STATUS_REPORT e SYS_STATUS...
+2026-12-11 13:57:08.872 [INFO] [Link-Leitor] Mudança de modo da aeronave: None -> LAND
+2026-12-11 13:57:08.873 [INFO] [Link-Leitor] Estado de armamento: None -> DESARMADO
+2026-12-11 13:57:10.404 [INFO] [MainThread]   [GPS_RAW_INT] idade=0.07s | fix_type=1 | sats=3 | eph=121 cm
+2026-12-11 13:57:10.404 [INFO] [MainThread]   [EKF_STATUS_REPORT] idade=0.05s | flags=0xa7
+2026-12-11 13:57:10.405 [INFO] [MainThread]   [SYS_STATUS] idade=0.08s | present=0x5771fdaf enabled=0x4261fdaf health=0x4771fdaf falhas=0x0
+2026-12-11 13:57:10.405 [WARNING] [MainThread] [PREFLIGHT REPROVADO] GPS_RAW_INT: fix_type insuficiente (1 < 3)
+2026-12-11 13:57:10.405 [INFO] [MainThread] Resultado pronto_para_armar(): aprovado=False | motivo=GPS_RAW_INT: fix_type insuficiente (1 < 3)
+2026-12-11 13:57:10.405 [INFO] [MainThread] Solicitando mudança de modo para GUIDED (id=4)...
+2026-12-11 13:57:10.421 [INFO] [Link-Leitor] Mudança de modo da aeronave: LAND -> GUIDED
+2026-12-11 13:57:10.505 [INFO] [MainThread] Modo GUIDED CONFIRMADO pelo HEARTBEAT.
+2026-12-11 13:57:10.506 [WARNING] [MainThread] [PREFLIGHT REPROVADO] GPS_RAW_INT: fix_type insuficiente (1 < 3)
+2026-12-11 13:57:10.507 [ERROR] [MainThread] ARMAMENTO ABORTADO pelo preflight: GPS_RAW_INT: fix_type insuficiente (1 < 3)
+2026-12-11 13:57:10.507 [INFO] [MainThread] Resultado armar(): sucesso=False | detalhe=Armamento recusado: GPS_RAW_INT: fix_type insuficiente (1 < 3)
+2026-12-11 13:57:10.507 [INFO] [MainThread] ======================================================================
+2026-12-11 13:57:10.508 [INFO] [MainThread] FIM DO TESTE ENTREGA 2 (modo=RECUSA) | armado=False
+2026-12-11 13:57:10.508 [INFO] [MainThread] ======================================================================
+2026-12-11 13:57:10.508 [INFO] [MainThread] Encerrando Link MAVLink...
+2026-12-11 13:57:11.406 [INFO] [MainThread] Link MAVLink encerrado.
