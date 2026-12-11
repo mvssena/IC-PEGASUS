@@ -1,0 +1,43 @@
+2026-12-11 12:26:59.801 [INFO] [MainThread] ======================================================================
+2026-12-11 12:26:59.805 [INFO] [MainThread] ENTREGA 1 — TESTE DE ENLACE MAVLINK ROBUSTO (modo=THREAD)
+2026-12-11 12:26:59.812 [INFO] [MainThread] Endpoint: tcp:127.0.0.1:5770 | Aquecimento: 5.0s | Bloqueio: 10.0s
+2026-12-11 12:26:59.812 [INFO] [MainThread] Arquivo de log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega1_passa_thread.log
+2026-12-11 12:26:59.812 [INFO] [MainThread] Lembrete SITL: FS_GCS_ENABLE=1, SIM_SPEEDUP=1, MAVProxy sem mascarar heartbeat (set heartbeat 0)
+2026-12-11 12:26:59.812 [INFO] [MainThread] ======================================================================
+2026-12-11 12:26:59.812 [INFO] [MainThread] Conectando ao enlace MAVLink em tcp:127.0.0.1:5770 (source_system=255)...
+2026-12-11 12:26:59.827 [INFO] [MainThread] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 12:26:59.845 [INFO] [MainThread] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 12:26:59.846 [INFO] [MainThread] [FASE 1] Aquecimento por 5.0 s (estabelecendo heartbeats a 1 Hz)...
+2026-12-11 12:26:59.845 [DEBUG] [Link-Heartbeat] HEARTBEAT #1 enviado (sysid=255).
+2026-12-11 12:27:00.811 [INFO] [Link-Leitor] Mudança de modo da aeronave: None -> GUIDED
+2026-12-11 12:27:00.815 [INFO] [Link-Leitor] Estado de armamento: None -> ARMADO
+2026-12-11 12:27:00.856 [DEBUG] [Link-Heartbeat] HEARTBEAT #2 enviado (sysid=255).
+2026-12-11 12:27:01.857 [DEBUG] [Link-Heartbeat] HEARTBEAT #3 enviado (sysid=255).
+2026-12-11 12:27:02.858 [DEBUG] [Link-Heartbeat] HEARTBEAT #4 enviado (sysid=255).
+2026-12-11 12:27:03.858 [DEBUG] [Link-Heartbeat] HEARTBEAT #5 enviado (sysid=255).
+2026-12-11 12:27:04.853 [INFO] [MainThread] [ANTES DO BLOQUEIO] modo=GUIDED | armado=True | heartbeats_enviados=5 | idade_HEARTBEAT=0.039s
+2026-12-11 12:27:04.853 [WARNING] [MainThread] [FASE 2] BLOQUEANDO o laço principal por 10.0 s (simulando carga IMX500)...
+2026-12-11 12:27:04.870 [DEBUG] [Link-Heartbeat] HEARTBEAT #6 enviado (sysid=255).
+2026-12-11 12:27:05.865 [DEBUG] [Link-Heartbeat] HEARTBEAT #7 enviado (sysid=255).
+2026-12-11 12:27:06.884 [DEBUG] [Link-Heartbeat] HEARTBEAT #8 enviado (sysid=255).
+2026-12-11 12:27:07.889 [DEBUG] [Link-Heartbeat] HEARTBEAT #9 enviado (sysid=255).
+2026-12-11 12:27:08.899 [DEBUG] [Link-Heartbeat] HEARTBEAT #10 enviado (sysid=255).
+2026-12-11 12:27:09.899 [DEBUG] [Link-Heartbeat] HEARTBEAT #11 enviado (sysid=255).
+2026-12-11 12:27:10.900 [DEBUG] [Link-Heartbeat] HEARTBEAT #12 enviado (sysid=255).
+2026-12-11 12:27:11.910 [DEBUG] [Link-Heartbeat] HEARTBEAT #13 enviado (sysid=255).
+2026-12-11 12:27:12.911 [DEBUG] [Link-Heartbeat] HEARTBEAT #14 enviado (sysid=255).
+2026-12-11 12:27:13.913 [DEBUG] [Link-Heartbeat] HEARTBEAT #15 enviado (sysid=255).
+2026-12-11 12:27:14.882 [INFO] [MainThread] [FASE 2] Laço principal DESBLOQUEADO.
+2026-12-11 12:27:14.931 [DEBUG] [Link-Heartbeat] HEARTBEAT #16 enviado (sysid=255).
+2026-12-11 12:27:15.933 [DEBUG] [Link-Heartbeat] HEARTBEAT #17 enviado (sysid=255).
+2026-12-11 12:27:16.939 [DEBUG] [Link-Heartbeat] HEARTBEAT #18 enviado (sysid=255).
+2026-12-11 12:27:17.891 [INFO] [MainThread] ======================================================================
+2026-12-11 12:27:17.891 [INFO] [MainThread] RESUMO DA EXECUÇÃO (modo=THREAD)
+2026-12-11 12:27:17.891 [INFO] [MainThread]   Modo antes  : GUIDED  ->  Modo depois  : GUIDED
+2026-12-11 12:27:17.892 [INFO] [MainThread]   Armado antes: True  ->  Armado depois: True
+2026-12-11 12:27:17.892 [INFO] [MainThread]   Heartbeats enviados durante/após bloqueio: 13 (total=18)
+2026-12-11 12:27:17.892 [INFO] [MainThread]   Idade última telemetria HEARTBEAT: 0.070 s
+2026-12-11 12:27:17.892 [INFO] [MainThread]   Failsafe detectado nos eventos/modo: NÃO
+2026-12-11 12:27:17.892 [INFO] [MainThread] ======================================================================
+2026-12-11 12:27:17.892 [INFO] [MainThread] Encerrando Link MAVLink...
+2026-12-11 12:27:18.079 [INFO] [MainThread] Link MAVLink encerrado.
