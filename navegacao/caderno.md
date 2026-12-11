@@ -87,3 +87,25 @@
 2026-12-11 13:57:52.373 [INFO] [MainThread] ARMAMENTO CONFIRMADO pelo HEARTBEAT (MAV_MODE_FLAG_SAFETY_ARMED).
 2026-12-11 13:57:55.586 [INFO] [MainThread] DESARME CONFIRMADO pelo HEARTBEAT.
 ```
+
+---
+
+## Entrega 3 — Máquina de Estados Finitos e 6 Estados Independentes (11/12/2026)
+
+- **Objetivo:** Implementar a classe base `Estado` (com `timeout_s > 0` obrigatório), o executor `Maquina` (tabela de transições externa e desacoplamento total entre estados), os 6 estados independentes e o executor isolado `navegacao/testes/testa_estado.py`.
+- **Arquivos criados/atualizados:**
+  - `navegacao/fsm/estado.py`, `navegacao/fsm/maquina.py`, `navegacao/fsm/__init__.py`
+  - `navegacao/fsm/estados/`: `decolar.py`, `deslocar_body.py`, `buscar_serpentina.py`, `aproximar_alvo.py`, `liberar_carga.py`, `pousar.py`
+  - `navegacao/enlace/comandos.py` (`enviar_velocidade_body`, `enviar_posicao_offset_body`, `comandar_servo`, `altitude_relativa`)
+  - `navegacao/testes/testa_estado.py` e `navegacao/testes/test_entrega3_unitario.py` (21/21 testes unitários OK)
+
+### Resultados dos testes isolados no SITL + Gazebo (`testa_estado.py`, 11/12/2026)
+
+| Estado | Comando | Resultado | Tempo | Evidência medida no log | Log salvo |
+| --- | --- | --- | --- | --- | --- |
+| `Decolar` | `--estado decolar --altura 3` | **SUCESSO** | `14,931 s` | Preflight aprovado, ARM confirmado, `altitude=3,06 m` estável por `1,0 s` | `navegacao/logs/entrega3_estado_decolar.log` |
+| `DeslocarBody` | `--estado deslocar --dx 2 --dy 0 --dz 0` | **SUCESSO** | `7,333 s` | `percorrido=1,76 m / alvo=2,00 m` (dentro da tolerância `0,25 m`) | `navegacao/logs/entrega3_estado_deslocar.log` |
+| `BuscarSerpentina` | `--estado buscar` | **SUCESSO** | `3,057 s` | Varredura em corpo até confirmação de `ALVO_01` (`estavel=True`) salvo em `ctx.dados` | `navegacao/logs/entrega3_estado_buscar.log` |
+| `AproximarAlvo` | `--estado aproximar` | **SUCESSO** | `3,375 s` | `erro=0,114 m < 0,20 m` mantido por `5` quadros seguidos | `navegacao/logs/entrega3_estado_aproximar.log` |
+| `LiberarCarga` | `--estado liberar --canal 9 --pwm 1900` | **SUCESSO** | `1,009 s` | `canal=9`, `pwm=1900`, `confirmado_servo_raw=True` (via `SERVO_OUTPUT_RAW` com `SERVO9_FUNCTION=0`) | `navegacao/logs/entrega3_estado_liberar.log` |
+| `Pousar` | `--estado pousar --timeout 60` | **SUCESSO** | `33,142 s` | `GUIDED -> LAND` confirmado, motores desarmados a `altitude=0,05 m` | `navegacao/logs/entrega3_estado_pousar.log` |

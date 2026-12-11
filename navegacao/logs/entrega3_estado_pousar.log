@@ -1,0 +1,25 @@
+2026-12-11 14:11:42.387 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:11:42.388 [INFO] [testa_estado] ENTREGA 3 — TESTE ISOLADO DE ESTADO: POUSAR
+2026-12-11 14:11:42.389 [INFO] [testa_estado] Endpoint: udpin:127.0.0.1:14552 | Timeout: 60.0s | Log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega3_estado_pousar.log
+2026-12-11 14:11:42.389 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:11:42.389 [INFO] [navegacao.enlace.link] Conectando ao enlace MAVLink em udpin:127.0.0.1:14552 (source_system=255)...
+2026-12-11 14:11:42.999 [INFO] [navegacao.enlace.link] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 14:11:43.005 [INFO] [navegacao.enlace.link] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 14:11:44.926 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: None -> GUIDED
+2026-12-11 14:11:44.926 [INFO] [navegacao.enlace.link] Estado de armamento: None -> ARMADO
+2026-12-11 14:11:45.010 [INFO] [navegacao.fsm.maquina] Entrando no estado 'pousar' (timeout=60.0s).
+2026-12-11 14:11:45.011 [INFO] [navegacao.enlace.comandos] Solicitando mudança de modo para LAND (id=9)...
+2026-12-11 14:11:45.082 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: GUIDED -> LAND
+2026-12-11 14:11:45.083 [WARNING] [navegacao.enlace.link] [STATUSTEXT sev=6] PrecLand: Failsafe Measures
+2026-12-11 14:11:45.112 [INFO] [navegacao.enlace.comandos] Modo LAND CONFIRMADO pelo HEARTBEAT.
+2026-12-11 14:11:45.113 [INFO] [navegacao.fsm.estados.pousar] Modo LAND confirmado; aguardando toque no solo e desarme.
+2026-12-11 14:12:16.195 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=6] Disarming motors
+2026-12-11 14:12:17.478 [INFO] [navegacao.enlace.link] Estado de armamento: True -> DESARMADO
+2026-12-11 14:12:17.495 [INFO] [navegacao.fsm.estados.pousar] Pouso concluído: aeronave desarmada (altitude=0.05 m).
+2026-12-11 14:12:17.496 [INFO] [navegacao.fsm.estados.pousar] Saindo de Pousar (resultado=SUCESSO).
+2026-12-11 14:12:17.496 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: pousar --[SUCESSO]--> FIM (tempo=33.142s)
+2026-12-11 14:12:17.499 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:12:17.499 [INFO] [testa_estado] RESULTADO FINAL: estado=pousar | resultado=SUCESSO | dados={}
+2026-12-11 14:12:17.500 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:12:17.500 [INFO] [navegacao.enlace.link] Encerrando Link MAVLink...
+2026-12-11 14:12:17.826 [INFO] [navegacao.enlace.link] Link MAVLink encerrado.

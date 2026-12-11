@@ -1,0 +1,19 @@
+2026-12-11 14:10:29.813 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:10:29.814 [INFO] [testa_estado] ENTREGA 3 — TESTE ISOLADO DE ESTADO: DESLOCAR
+2026-12-11 14:10:29.814 [INFO] [testa_estado] Endpoint: udpin:127.0.0.1:14552 | Timeout: 30.0s | Log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega3_estado_deslocar.log
+2026-12-11 14:10:29.814 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:10:29.814 [INFO] [navegacao.enlace.link] Conectando ao enlace MAVLink em udpin:127.0.0.1:14552 (source_system=255)...
+2026-12-11 14:10:30.821 [INFO] [navegacao.enlace.link] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 14:10:30.869 [INFO] [navegacao.enlace.link] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 14:10:32.732 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: None -> GUIDED
+2026-12-11 14:10:32.732 [INFO] [navegacao.enlace.link] Estado de armamento: None -> ARMADO
+2026-12-11 14:10:32.872 [INFO] [navegacao.fsm.maquina] Entrando no estado 'deslocar_body' (timeout=30.0s).
+2026-12-11 14:10:32.873 [INFO] [navegacao.fsm.estados.deslocar_body] Iniciando DeslocarBody: dx=2.00 dy=0.00 dz=0.00 (dist=2.00 m, v=0.50 m/s).
+2026-12-11 14:10:39.586 [INFO] [navegacao.fsm.estados.deslocar_body] DeslocarBody concluído (percorrido=1.76 m / alvo=2.00 m).
+2026-12-11 14:10:39.586 [INFO] [navegacao.fsm.estados.deslocar_body] Saindo de DeslocarBody (resultado=SUCESSO, percorrido=1.76 m).
+2026-12-11 14:10:39.586 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: deslocar_body --[SUCESSO]--> FIM (tempo=7.333s)
+2026-12-11 14:10:39.587 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:10:39.587 [INFO] [testa_estado] RESULTADO FINAL: estado=deslocar_body | resultado=SUCESSO | dados={'ultimo_deslocamento_m': 1.7581764354724905}
+2026-12-11 14:10:39.587 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:10:39.587 [INFO] [navegacao.enlace.link] Encerrando Link MAVLink...
+2026-12-11 14:10:40.260 [INFO] [navegacao.enlace.link] Link MAVLink encerrado.

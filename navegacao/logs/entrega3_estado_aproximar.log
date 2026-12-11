@@ -1,0 +1,19 @@
+2026-12-11 14:11:05.478 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:11:05.480 [INFO] [testa_estado] ENTREGA 3 — TESTE ISOLADO DE ESTADO: APROXIMAR
+2026-12-11 14:11:05.480 [INFO] [testa_estado] Endpoint: udpin:127.0.0.1:14552 | Timeout: 30.0s | Log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega3_estado_aproximar.log
+2026-12-11 14:11:05.480 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:11:05.480 [INFO] [navegacao.enlace.link] Conectando ao enlace MAVLink em udpin:127.0.0.1:14552 (source_system=255)...
+2026-12-11 14:11:07.563 [INFO] [navegacao.enlace.link] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 14:11:07.573 [INFO] [navegacao.enlace.link] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 14:11:09.497 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: None -> GUIDED
+2026-12-11 14:11:09.498 [INFO] [navegacao.enlace.link] Estado de armamento: None -> ARMADO
+2026-12-11 14:11:09.592 [INFO] [navegacao.fsm.maquina] Entrando no estado 'aproximar_alvo' (timeout=30.0s).
+2026-12-11 14:11:09.592 [INFO] [navegacao.fsm.estados.aproximar_alvo] Iniciando AproximarAlvo (tol=0.20m, M=5, kp=0.50, v_max=0.50m/s, zona_morta=0.05m).
+2026-12-11 14:11:12.965 [INFO] [navegacao.fsm.estados.aproximar_alvo] Aproximação concluída: erro=0.114m < 0.20m por 5 quadros seguidos.
+2026-12-11 14:11:12.966 [INFO] [navegacao.fsm.estados.aproximar_alvo] Saindo de AproximarAlvo (resultado=SUCESSO).
+2026-12-11 14:11:12.966 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: aproximar_alvo --[SUCESSO]--> FIM (tempo=3.375s)
+2026-12-11 14:11:12.966 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:11:12.966 [INFO] [testa_estado] RESULTADO FINAL: estado=aproximar_alvo | resultado=SUCESSO | dados={'erro_final_aproximacao_m': 0.11371411967983208}
+2026-12-11 14:11:12.966 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:11:12.966 [INFO] [navegacao.enlace.link] Encerrando Link MAVLink...
+2026-12-11 14:11:13.595 [INFO] [navegacao.enlace.link] Link MAVLink encerrado.

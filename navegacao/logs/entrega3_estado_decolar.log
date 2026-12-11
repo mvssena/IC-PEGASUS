@@ -1,0 +1,30 @@
+2026-12-11 14:09:51.290 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:09:51.291 [INFO] [testa_estado] ENTREGA 3 — TESTE ISOLADO DE ESTADO: DECOLAR
+2026-12-11 14:09:51.291 [INFO] [testa_estado] Endpoint: udpin:127.0.0.1:14552 | Timeout: 30.0s | Log: /home/mv/IC-PEGASUS-PT18796/navegacao/logs/entrega3_estado_decolar.log
+2026-12-11 14:09:51.291 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:09:51.291 [INFO] [navegacao.enlace.link] Conectando ao enlace MAVLink em udpin:127.0.0.1:14552 (source_system=255)...
+2026-12-11 14:09:53.655 [INFO] [navegacao.enlace.link] HEARTBEAT recebido! target_system=1 target_component=0
+2026-12-11 14:09:53.674 [INFO] [navegacao.enlace.link] Thread de heartbeat dedicada iniciada (1.00 Hz).
+2026-12-11 14:09:55.355 [INFO] [navegacao.enlace.link] Mudança de modo da aeronave: None -> GUIDED
+2026-12-11 14:09:55.356 [INFO] [navegacao.enlace.link] Estado de armamento: None -> DESARMADO
+2026-12-11 14:09:55.678 [INFO] [navegacao.fsm.maquina] Entrando no estado 'decolar' (timeout=30.0s).
+2026-12-11 14:09:55.678 [INFO] [navegacao.enlace.comandos] Solicitando mudança de modo para GUIDED (id=4)...
+2026-12-11 14:09:55.679 [INFO] [navegacao.enlace.comandos] Modo GUIDED CONFIRMADO pelo HEARTBEAT.
+2026-12-11 14:09:55.680 [INFO] [navegacao.enlace.preflight] [PREFLIGHT APROVADO] Pronto para armar (fix=6, sats=10, eph=121cm, ekf_flags=0x33f, sys_status=OK)
+2026-12-11 14:09:55.680 [INFO] [navegacao.enlace.comandos] Preflight aprovado. Enviando MAV_CMD_COMPONENT_ARM_DISARM (ARM)...
+2026-12-11 14:09:55.973 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=4] Warning: Arming Checks Disabled
+2026-12-11 14:09:55.983 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=6] Arming motors
+2026-12-11 14:09:57.429 [INFO] [navegacao.enlace.link] Estado de armamento: False -> ARMADO
+2026-12-11 14:09:57.517 [INFO] [navegacao.enlace.comandos] ARMAMENTO CONFIRMADO pelo HEARTBEAT (MAV_MODE_FLAG_SAFETY_ARMED).
+2026-12-11 14:09:57.517 [INFO] [navegacao.enlace.comandos] Enviando MAV_CMD_NAV_TAKEOFF para 3.00 m...
+2026-12-11 14:09:57.519 [INFO] [navegacao.fsm.estados.decolar] Decolagem comandada para 3.00 m (limiar=2.85 m).
+2026-12-11 14:10:07.824 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=6] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+2026-12-11 14:10:07.840 [INFO] [navegacao.enlace.link] [STATUSTEXT sev=6] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+2026-12-11 14:10:09.910 [INFO] [navegacao.fsm.estados.decolar] Decolagem concluída: altitude=3.06 m estável por 1.0 s.
+2026-12-11 14:10:09.915 [INFO] [navegacao.fsm.estados.decolar] Saindo de Decolar com resultado=SUCESSO.
+2026-12-11 14:10:09.919 [INFO] [navegacao.fsm.maquina] TRANSIÇÃO: decolar --[SUCESSO]--> FIM (tempo=14.931s)
+2026-12-11 14:10:09.926 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:10:09.927 [INFO] [testa_estado] RESULTADO FINAL: estado=decolar | resultado=SUCESSO | dados={'altitude_decolagem_m': 3.058}
+2026-12-11 14:10:09.927 [INFO] [testa_estado] ======================================================================
+2026-12-11 14:10:09.927 [INFO] [navegacao.enlace.link] Encerrando Link MAVLink...
+2026-12-11 14:10:10.328 [INFO] [navegacao.enlace.link] Link MAVLink encerrado.
